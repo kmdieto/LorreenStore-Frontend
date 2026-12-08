@@ -1,14 +1,47 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "../styles/LandingPage.css";
 
 export default function LandingPage() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isHovering, setIsHovering] = useState(false);
+
   const categoryCards = [
-    { title: "Bags & Accessories", image: "/images/clothing.jpg", query: "accessories" },
-    { title: "Women's Fashion", image: "/images/clothes.jpg", query: "fashion" },
-    { title: "Footwear", image: "/images/clothes.jpg", query: "fashion" },
-    { title: "Watches & Jewelry", image: "/images/Electronics.jpg", query: "electronics" },
-    { title: "Lifestyle Essentials", image: "/images/Electronics.jpg", query: "electronics" },
+    {
+      title: "Bags & Accessories",
+      image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=80",
+      query: "accessories",
+    },
+    {
+      title: "Women's Fashion",
+      image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80",
+      query: "fashion",
+    },
+    {
+      title: "Footwear",
+      image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=80",
+      query: "fashion",
+    },
+    {
+      title: "Clothing",
+      image: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=900&q=80",
+      query: "fashion",
+    },
+    {
+      title: "Electronics",
+      image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80",
+      query: "electronics",
+    },
+    {
+      title: "Watches & Jewelry",
+      image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=80",
+      query: "electronics",
+    },
+    {
+      title: "Lifestyle Essentials",
+      image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80",
+      query: "electronics",
+    },
   ];
 
   const features = [
@@ -17,6 +50,16 @@ export default function LandingPage() {
     { icon: "↩", title: "Easy Returns", note: "30-day return" },
     { icon: "🎧", title: "24/7 Support", note: "We're here to help" },
   ];
+
+  useEffect(() => {
+    if (isHovering) return undefined;
+
+    const timer = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % categoryCards.length);
+    }, 3200);
+
+    return () => window.clearInterval(timer);
+  }, [categoryCards.length, isHovering]);
 
   return (
     <div className="landing-page">
@@ -86,19 +129,47 @@ export default function LandingPage() {
           </Link>
         </div>
 
-        <div className="category-grid">
-          {categoryCards.map((category) => (
-            <Link
-              key={category.title}
-              to={`/products?category=${category.query}`}
-              className="category-card"
-            >
-              <img src={category.image} alt={category.title} />
-              <div className="category-overlay">
-                <h3>{category.title}</h3>
-                <span>Explore Now →</span>
-              </div>
-            </Link>
+        <div
+          className="category-carousel-shell"
+          aria-label="Featured categories carousel"
+          onMouseEnter={() => setIsHovering(true)}
+          onMouseLeave={() => setIsHovering(false)}
+        >
+          <div
+            className="category-carousel-track"
+            style={{ "--active-index": activeIndex }}
+          >
+            {[...categoryCards, ...categoryCards.slice(0, 2)].map((category, index) => {
+              const originalIndex = index % categoryCards.length;
+              const isActive = originalIndex === activeIndex;
+
+              return (
+                <Link
+                  key={`${category.title}-${index}`}
+                  to={`/products?category=${category.query}`}
+                  className={`category-card ${isActive ? "active" : ""}`}
+                  aria-label={`View ${category.title}`}
+                >
+                  <img src={category.image} alt={category.title} />
+                  <div className="category-overlay">
+                    <h3>{category.title}</h3>
+                    <span>Explore Now →</span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="category-dots" aria-label="Category carousel navigation">
+          {categoryCards.map((category, index) => (
+            <button
+              key={`${category.title}-dot`}
+              type="button"
+              className={index === activeIndex ? "dot active" : "dot"}
+              aria-label={`Show ${category.title}`}
+              onClick={() => setActiveIndex(index)}
+            />
           ))}
         </div>
       </section>

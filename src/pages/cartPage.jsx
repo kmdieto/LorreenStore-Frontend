@@ -267,7 +267,7 @@ const CartPage = () => {
             {/* Checkout Button */}
             <button
               className="checkout-btn"
-              onClick={handleCheckout}
+              onClick={() => navigate("/checkout")}
               disabled={loading || cart.length === 0}
             >
               {loading ? "Processing..." : "Proceed to Checkout"}

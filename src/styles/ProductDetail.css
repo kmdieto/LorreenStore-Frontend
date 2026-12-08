@@ -17,6 +17,42 @@
   gap: 1rem;
 }
 
+.product-main-image-wrap {
+  background: linear-gradient(135deg, #f4eefc, #edf4ff);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.product-main-image-wrap img {
+  display: block;
+  width: 100%;
+  height: min(540px, 58vw);
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+.product-dot-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.product-dot-row button {
+  width: 10px;
+  height: 10px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(93, 83, 137, 0.35);
+  cursor: pointer;
+  padding: 0;
+}
+
+.product-dot-row button.active {
+  background: #6c63ff;
+  transform: scale(1.15);
+}
+
 .product-images img {
   width: 100%;
   border-radius: 12px;
@@ -46,6 +82,42 @@
   font-weight: 700;
   color: #6c63ff;
   margin-bottom: 1rem;
+}
+
+.detail-qty-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  background: #f3f1ff;
+  border: 1px solid rgba(108, 99, 255, 0.15);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.qty-stepper button {
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  color: #2f205a;
+  font-size: 1.5rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+}
+
+.qty-stepper span {
+  min-width: 46px;
+  text-align: center;
+  font-weight: 700;
+  color: #2f205a;
 }
 
 .product-details button {

@@ -1,5 +1,5 @@
 import React from "react";
-import "../styles/AboutPage.css";
+import "../styles/About.css";
 
 export default function AboutPage() {
   return (

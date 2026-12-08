@@ -7,22 +7,34 @@ export function CartProvider({ children }) {
   const [cart, setCart] = useState([]);
 
   // Add product or increase quantity if it exists
-  const addToCart = (product) => {
+  const addToCart = (product, quantity = 1) => {
+    const safeQty = Math.max(1, Number(quantity) || 1);
+
     setCart((prev) => {
       const existing = prev.find((item) => item.id === product.id);
       if (existing) {
         return prev.map((item) =>
           item.id === product.id
-            ? { ...item, quantity: (item.quantity || 1) + 1 }
+            ? { ...item, quantity: (item.quantity || 1) + safeQty }
             : item
         );
       }
-      return [...prev, { ...product, quantity: 1 }];
+      return [...prev, { ...product, quantity: safeQty }];
     });
   };
 
   const removeFromCart = (id) => {
     setCart((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  const updateQuantity = (id, qty) => {
+    setCart((prev) =>
+      prev
+        .map((item) =>
+          item.id === id ? { ...item, quantity: Math.max(qty, 1) } : item
+        )
+        .filter((item) => item.quantity > 0)
+    );
   };
 
   const increaseQty = (id) => {
@@ -45,9 +57,21 @@ export function CartProvider({ children }) {
     );
   };
 
+  const clearCart = () => {
+    setCart([]);
+  };
+
   return (
     <CartContext.Provider
-      value={{ cart, addToCart, removeFromCart, increaseQty, decreaseQty }}
+      value={{
+        cart,
+        addToCart,
+        removeFromCart,
+        updateQuantity,
+        increaseQty,
+        decreaseQty,
+        clearCart,
+      }}
     >
       {children}
     </CartContext.Provider>
