@@ -112,8 +112,8 @@ export default function LandingPage() {
       <div className="wave-divider" aria-hidden="true">
         <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
           <path
-            fill="#F5E7DA"
-            d="M0,224 C320,320 720,80 1440,224 L1440,320 L0,320 Z"
+            fill="#EDF7F6"
+            d="M0,198 C260,302 470,298 720,208 C980,112 1190,116 1440,216 L1440,320 L0,320 Z"
           />
         </svg>
       </div>
